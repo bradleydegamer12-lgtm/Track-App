@@ -1746,6 +1746,82 @@ document.addEventListener("click", (e) => {
     }
 
 });
+            auth_js = r''' /* ========================================================= COACH — STARTUP + LOCAL DEMO AUTH ========================================================= */ (() => { const startup = document.getElementById("coachStartup"); const auth = document.getElementById("coachAuth"); const form = document.getElementById("authForm"); const email = document.getElementById("authEmail"); const password = document.getElementById("authPassword"); const title = document.getElementById("authTitle"); const subtitle = document.getElementById("authSubtitle"); const submitText = document.getElementById("authSubmitText"); const switchText = document.getElementById("authSwitchText"); const switchBtn = document.getElementById("authSwitch"); const message = document.getElementById("authMessage");
+let signupMode = false;
+
+const showMessage = (text, type = "") => {
+    message.textContent = text;
+    message.className = "auth-message " + type;
+};
+
+const renderAuth = () => {
+    signupMode = !signupMode;
+    title.textContent = signupMode ? "Create your space." : "Welcome back.";
+    subtitle.textContent = signupMode
+        ? "Create a local Coach profile and make the dashboard yours."
+        : "Sign in to continue your personal command center.";
+    submitText.textContent = signupMode ? "Create account" : "Continue";
+    switchText.textContent = signupMode ? "Already have an account?" : "New to Coach?";
+    switchBtn.textContent = signupMode ? "Sign in" : "Create account";
+    password.autocomplete = signupMode ? "new-password" : "current-password";
+    showMessage("");
+};
+
+switchBtn.addEventListener("click", renderAuth);
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const userEmail = email.value.trim().toLowerCase();
+    const userPassword = password.value;
+
+    if (!userEmail || !userPassword) return;
+
+    const stored = JSON.parse(localStorage.getItem("coachAccount") || "null");
+
+    if (signupMode) {
+        localStorage.setItem("coachAccount", JSON.stringify({
+            email: userEmail,
+            password: userPassword
+        }));
+        localStorage.setItem("coachLoggedIn", "true");
+        showMessage("Account created. Opening Coach…", "success");
+        setTimeout(() => {
+            auth.classList.add("is-hidden");
+        }, 500);
+        return;
+    }
+
+    if (!stored) {
+        showMessage("No local account found. Create one first.", "error");
+        return;
+    }
+
+    if (stored.email !== userEmail || stored.password !== userPassword) {
+        showMessage("That email or password doesn't match.", "error");
+        return;
+    }
+
+    localStorage.setItem("coachLoggedIn", "true");
+    showMessage("Welcome back. Opening Coach…", "success");
+    setTimeout(() => {
+        auth.classList.add("is-hidden");
+    }, 500);
+});
+
+const boot = () => {
+    const loggedIn = localStorage.getItem("coachLoggedIn") === "true";
+
+    setTimeout(() => {
+        startup.classList.add("is-done");
+
+        if (!loggedIn) {
+            setTimeout(() => auth.classList.remove("is-hidden"), 350);
+        }
+    }, 1700);
+};
+
+window.addEventListener("load", boot);
+})(); ''' html = html.replace("\n\n", auth_js + "\n\n\n", 1)
       </script>
 
 <body>
