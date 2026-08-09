@@ -1724,6 +1724,29 @@ textarea:focus{
 
 </style>
 </head>
+      <script>
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+        document.getElementById("loader").style.opacity = "0";
+
+        setTimeout(() => {
+            document.getElementById("loader").style.display = "none";
+            document.getElementById("authScreen").classList.remove("hidden");
+        }, 800);
+
+    }, 2500);
+
+});
+
+document.addEventListener("click", (e) => {
+
+    if(e.target.textContent === "Login"){
+        document.getElementById("authScreen").style.display = "none";
+    }
+
+});
+      </script>
 
 <body>
       <!-- LOADING SCREEN -->
