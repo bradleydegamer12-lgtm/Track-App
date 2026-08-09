@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coach — AI Life Coach</title>
+
+<style>
+:root{
+    --bg:#090b0d;
+    --panel:#121518;
+    --panel2:#181c20;
+    --border:#282f34;
+    --text:#f5f7f8;
+    --muted:#8d979d;
+    --green:#8df0b0;
+    --greenDark:#173b26;
+    --red:#ff7777;
+    --yellow:#ffd36a;
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+button,input,textarea,select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:240px;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    background:#0d1012;
+    border-right:1px solid var(--border);
+    padding:25px 15px;
+    display:flex;
+    flex-direction:column;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:35px;
+}
+
+.logoIcon{
+    width:36px;
+    height:36px;
+    display:grid;
+    place-items:center;
+    background:var(--green);
+    color:#07110b;
+    border-radius:10px;
+}
+
+nav{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+nav button{
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    padding:13px;
+    border-radius:9px;
+    text-align:left;
+}
+
+nav button:hover,
+nav button.active{
+    background:var(--panel2);
+    color:var(--green);
+}
+
+.focus{
+    margin-top:auto;
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:15px;
+    border-radius:12px;
+}
+
+.focus small{
+    display:block;
+    color:var(--muted);
+    margin-bottom:7px;
+}
+
+/* MAIN */
+
+.main{
+    margin-left:240px;
+    padding:38px 50px;
+    max-width:1300px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:32px;
+}
+
+.eyebrow{
+    color:var(--green);
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+    margin-bottom:8px;
+}
+
+h1{
+    font-size:34px;
+    margin:0 0 7px;
+}
+
+h2{
+    margin:0 0 7px;
+    font-size:26px;
+}
+
+h3{
+    margin:0 0 7px;
+}
+
+.subtitle,
+.sectionHeader p{
+    color:var(--muted);
+}
+
+.avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#252b30;
+    display:grid;
+    place-items:center;
+    font-weight:bold;
+}
+
+/* PAGES */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* HERO */
+
+.hero{
+    padding:28px;
+    border-radius:18px;
+    border:1px solid #285239;
+    background:
+        radial-gradient(circle at 80% 20%,#173d26,transparent 40%),
+        var(--panel);
+    margin-bottom:32px;
+}
+
+.badge{
+    display:inline-block;
+    background:var(--greenDark);
+    color:var(--green);
+    padding:5px 9px;
+    border-radius:6px;
+    font-size:10px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.hero p{
+    color:var(--muted);
+    max-width:650px;
+    line-height:1.5;
+}
+
+.primary{
+    border:0;
+    background:var(--green);
+    color:#07110b;
+    padding:12px 17px;
+    border-radius:9px;
+    font-weight:bold;
+}
+
+.primary:hover{
+    filter:brightness(1.08);
+}
+
+/* TOP 3 */
+
+.priorityGrid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.priority{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:16px;
+    border-radius:12px;
+}
+
+.number{
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:var(--greenDark);
+    color:var(--green);
+    display:grid;
+    place-items:center;
+    font-weight:bold;
+}
+
+.priority input{
+    width:100%;
+    border:0;
+    outline:0;
+    background:transparent;
+    color:white;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:28px;
+}
+
+.stat{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+}
+
+.stat span{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.stat strong{
+    display:block;
+    font-size:28px;
+    margin:5px 0;
+}
+
+.stat small{
+    color:var(--muted);
+}
+
+/* CARDS */
+
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+    margin-bottom:15px;
+}
+
+.sectionHeader{
+    margin-bottom:17px;
+}
+
+/* TEXTAREA */
+
+textarea{
+    width:100%;
+    min-height:130px;
+    resize:vertical;
+    background:#0c0f11;
+    border:1px solid var(--border);
+    border-radius:10px;
+    color:white;
+    padding:14px;
+    outline:none;
+}
+
+textarea:focus{
+    border-color:#477655;
+}
+
+/* TASKS */
+
+.taskHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.addBtn{
+    border:1px solid var(--green);
+    background:transparent;
+    color:var(--green);
+    padding:9px 13px;
+    border-radius:8px;
+}
+
+.taskGroup{
+    margin-bottom:28px;
+}
+
+.taskGroup h3{
+    color:var(--green);
+}
+
+.task{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:14px;
+    border-radius:9px;
+    margin-bottom:8px;
+}
+
+.task input{
+    accent-color:var(--green);
+}
+
+.taskText{
+    flex:1;
+}
+
+.completed{
+    text-decoration:line-through;
+    color:#687279;
+}
+
+.delete{
+    border:0;
+    background:transparent;
+    color:#687279;
+    font-size:17px;
+}
+
+.delete:hover{
+    color:var(--red);
+}
+
+/* HABITS */
+
+.habit{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:16px;
+    border-radius:10px;
+    margin-bottom:8px;
+}
+
+.habitIcon{
+    font-size:23px;
+}
+
+.habitInfo{
+    flex:1;
+}
+
+.habitInfo p{
+    color:var(--muted);
+    margin:0;
+}
+
+.habit button{
+    border:1px solid var(--border);
+    background:transparent;
+    color:white;
+    padding:8px 12px;
+    border-radius:8px;
+}
+
+.habit button.done{
+    background:var(--greenDark);
+    color:var(--green);
+}
+
+/* GOALS */
+
+.progress{
+    height:7px;
+    background:#252a2e;
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.progress div{
+    height:100%;
+    background:var(--green);
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+    z-index:20;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modalBox{
+    width:100%;
+    max-width:450px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:22px;
+}
+
+.modalBox input,
+.modalBox select{
+    width:100%;
+    background:#0c0f11;
+    border:1px solid var(--border);
+    color:white;
+    padding:12px;
+    border-radius:8px;
+    margin:7px 0 14px;
+}
+
+.modalActions{
+    display:flex;
+    gap:8px;
+}
+
+.cancel{
+    border:1px solid var(--border);
+    background:transparent;
+    color:white;
+    padding:11px 15px;
+    border-radius:8px;
+}
+
+/* CHAT */
+
+.message{
+    max-width:75%;
+    padding:15px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    margin-bottom:10px;
+}
+
+.message strong{
+    color:var(--green);
+}
+
+.message p{
+    line-height:1.5;
+    margin:7px 0 0;
+}
+
+.userMessage{
+    margin-left:auto;
+    background:#19201c;
+}
+
+.coachInput{
+    margin-top:20px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+    .sidebar{
+        width:65px;
+        padding:20px 8px;
+    }
+
+    .logo span,
+    .focus,
+    nav button span{
+        display:none;
+    }
+
+    nav button{
+        text-align:center;
+        font-size:20px;
+    }
+
+    .main{
+        margin-left:65px;
+        padding:25px 15px;
+    }
+
+    h1{
+        font-size:27px;
+    }
+
+    .priorityGrid,
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        padding:22px;
+    }
+
+    .taskHeader{
+        align-items:flex-start;
+        gap:10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logoIcon">C</div>
+        <span>Coach</span>
+    </div>
+
+    <nav>
+
+        <button class="active" onclick="showPage('dashboard',this)">
+            🏠 <span>Dashboard</span>
+        </button>
+
+        <button onclick="showPage('tasks',this)">
+            ✓ <span>Tasks</span>
+        </button>
+
+        <button onclick="showPage('habits',this)">
+            🔥 <span>Habits</span>
+        </button>
+
+        <button onclick="showPage('goals',this)">
+            🎯 <span>Goals</span>
+        </button>
+
+        <button onclick="showPage('coach',this)">
+            ✦ <span>Coach</span>
+        </button>
+
+    </nav>
+
+    <div class="focus">
+        <small>Today's focus</small>
+        <strong>Progress over perfection.</strong>
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+<header class="topbar">
+
+    <div>
+        <div class="eyebrow">YOUR PERSONAL COO</div>
+        <h1>Good afternoon, bro.</h1>
+        <p class="subtitle">
+            Let's get your life organized and move with purpose.
+        </p>
+    </div>
+
+    <div class="avatar">B</div>
+
+</header>
+
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page active">
+
+    <div class="hero">
+
+        <div class="badge">COACH</div>
+
+        <h2>What's important today?</h2>
+
+        <p>
+            Give me the messy version. I'll help turn your thoughts,
+            tasks and goals into a clear plan.
+        </p>
+
+        <button class="primary" onclick="showPage('coach')">
+            Talk to Coach →
+        </button>
+
+    </div>
+
+
+    <div class="sectionHeader">
+
+        <h2>Today's Top 3</h2>
+
+        <p class="subtitle">Your three must-do outcomes.</p>
+
+    </div>
+
+
+    <div class="priorityGrid">
+
+        <div class="priority">
+            <div class="number">1</div>
+            <input
+                id="priority1"
+                placeholder="Must-do #1"
+                oninput="savePriorities()"
+            >
+        </div>
+
+        <div class="priority">
+            <div class="number">2</div>
+            <input
+                id="priority2"
+                placeholder="Must-do #2"
+                oninput="savePriorities()"
+            >
+        </div>
+
+        <div class="priority">
+            <div class="number">3</div>
+            <input
+                id="priority3"
+                placeholder="Must-do #3"
+                oninput="savePriorities()"
+            >
+        </div>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat">
+            <span>Tasks</span>
+            <strong id="taskCount">0</strong>
+            <small>remaining</small>
+        </div>
+
+        <div class="stat">
+            <span>Habits</span>
+            <strong id="habitCount">0/0</strong>
+            <small>completed today</small>
+        </div>
+
+        <div class="stat">
+            <span>Focus</span>
+            <strong>Top 3</strong>
+            <small>one thing at a time</small>
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="sectionHeader">
+            <h2>Brain Dump</h2>
+            <p>Don't organize it. Just get it out.</p>
+        </div>
+
+        <textarea
+            id="brainDump"
+            placeholder="Example: Need to finish assignment, gym, call Mom, buy groceries, pay my subscription..."
+        ></textarea>
+
+        <br><br>
+
+        <button class="primary" onclick="processBrainDump()">
+            Organize My Brain Dump ✦
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- TASKS -->
+
+<section id="tasks" class="page">
+
+    <div class="taskHeader">
+
+        <div>
+            <div class="eyebrow">EXECUTION</div>
+            <h2>Your Tasks</h2>
+            <p class="subtitle">
+                Focus on what actually matters.
+            </p>
+        </div>
+
+        <button class="addBtn" onclick="openTaskModal()">
+            + Add Task
+        </button>
+
+    </div>
+
+    <div id="taskContainer"></div>
+
+</section>
+
+
+<!-- HABITS -->
+
+<section id="habits" class="page">
+
+    <div class="taskHeader">
+
+        <div>
+            <div class="eyebrow">CONSISTENCY</div>
+            <h2>Your Habits</h2>
+            <p class="subtitle">
+                Small actions. Repeated daily.
+            </p>
+        </div>
+
+        <button class="addBtn" onclick="openHabitModal()">
+            + Add Habit
+        </button>
+
+    </div>
+
+    <div id="habitContainer"></div>
+
+</section>
+
+
+<!-- GOALS -->
+
+<section id="goals" class="page">
+
+    <div class="sectionHeader">
+
+        <div class="eyebrow">LONG TERM</div>
+
+        <h2>Your Goals</h2>
+
+        <p class="subtitle">
+            Turn big ambitions into weekly actions.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <div style="display:flex;justify-content:space-between">
+            <div>
+                <div class="badge">HEALTH</div>
+                <h3>Build a stronger body</h3>
+            </div>
+
+            <strong style="color:var(--green)">40%</strong>
+        </div>
+
+        <div class="progress">
+            <div style="width:40%"></div>
+        </div>
+
+        <p class="subtitle">☐ Train 4x this week</p>
+        <p class="subtitle">☐ Hit protein target 5 days</p>
+        <p class="subtitle">☐ Sleep 7+ hours</p>
+
+    </div>
+
+
+    <div class="card">
+
+        <div style="display:flex;justify-content:space-between">
+            <div>
+                <div
+                    class="badge"
+                    style="color:#b99cff;background:#2a2040"
+                >
+                    PERSONAL
+                </div>
+
+                <h3>Become more disciplined</h3>
+            </div>
+
+            <strong style="color:var(--green)">65%</strong>
+        </div>
+
+        <div class="progress">
+            <div style="width:65%"></div>
+        </div>
+
+        <p class="subtitle">☐ Wake up on time</p>
+        <p class="subtitle">☐ Plan tomorrow every night</p>
+        <p class="subtitle">☐ Complete daily Top 3</p>
+
+    </div>
+
+</section>
+
+
+<!-- COACH -->
+
+<section id="coach" class="page">
+
+    <div class="sectionHeader">
+
+        <div class="eyebrow">AI LIFE COACH</div>
+
+        <h2>Let's get you unstuck.</h2>
+
+        <p class="subtitle">
+            Tell me what's on your mind. No need to organize it.
+        </p>
+
+    </div>
+
+
+    <div id="conversation">
+
+        <div class="message">
+
+            <strong>Coach</strong>
+
+            <p>
+                What's on your mind right now?
+                Give me the messy version.
+            </p>
+
+        </div>
+
+        <div class="message">
+
+            <strong>Coach</strong>
+
+            <p>
+                Start by telling me your top 3 priorities for today
+                and any messy thoughts or tasks currently on your mind.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="coachInput">
+
+        <textarea
+            id="coachInput"
+            placeholder="Tell Coach what's going on..."
+        ></textarea>
+
+        <br><br>
+
+        <button class="primary" onclick="sendCoachMessage()">
+            Send to Coach →
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+</div>
+
+
+<!-- TASK MODAL -->
+
+<div id="taskModal" class="modal">
+
+    <div class="modalBox">
+
+        <h2>Add Task</h2>
+
+        <p class="subtitle">
+            What needs to get done?
+        </p>
+
+        <input
+            id="newTask"
+            placeholder="Example: Finish assignment"
+        >
+
+        <select id="taskPriority">
+
+            <option value="Immediate">
+                🔴 Immediate
+            </option>
+
+            <option value="This Week">
+                🟡 This Week
+            </option>
+
+            <option value="Someday">
+                ⚪ Someday / Backlog
+            </option>
+
+        </select>
+
+        <div class="modalActions">
+
+            <button class="primary" onclick="addTask()">
+                Add Task
+            </button>
+
+            <button class="cancel" onclick="closeTaskModal()">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- HABIT MODAL -->
+
+<div id="habitModal" class="modal">
+
+    <div class="modalBox">
+
+        <h2>Add Habit</h2>
+
+        <p class="subtitle">
+            What habit are you building?
+        </p>
+
+        <input
+            id="newHabit"
+            placeholder="Example: Read 20 minutes"
+        >
+
+        <div class="modalActions">
+
+            <button class="primary" onclick="addHabit()">
+                Add Habit
+            </button>
+
+            <button class="cancel" onclick="closeHabitModal()">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   DATA
+========================= */
+
+let tasks = JSON.parse(
+    localStorage.getItem("coachTasks")
+) || [];
+
+let habits = JSON.parse(
+    localStorage.getItem("coachHabits")
+) || [
+    {
+        id:Date.now(),
+        name:"Workout",
+        streak:4,
+        done:false
+    },
+    {
+        id:Date.now()+1,
+        name:"Read 20 minutes",
+        streak:7,
+        done:false
+    }
+];
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+function showPage(id,button){
+
+    document.querySelectorAll(".page")
+        .forEach(page => page.classList.remove("active"));
+
+    document.getElementById(id)
+        .classList.add("active");
+
+    if(button){
+
+        document.querySelectorAll("nav button")
+            .forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+    }
+}
+
+
+/* =========================
+   TASKS
+========================= */
+
+function saveTasks(){
+
+    localStorage.setItem(
+        "coachTasks",
+        JSON.stringify(tasks)
+    );
+
+    renderTasks();
+}
+
+
+function addTask(){
+
+    const input =
+        document.getElementById("newTask");
+
+    const priority =
+        document.getElementById("taskPriority").value;
+
+    const title =
+        input.value.trim();
+
+    if(!title) return;
+
+    tasks.push({
+
+        id:Date.now(),
+
+        title:title,
+
+        priority:priority,
+
+        done:false
+
+    });
+
+    input.value="";
+
+    closeTaskModal();
+
+    saveTasks();
+}
+
+
+function deleteTask(id){
+
+    tasks =
+        tasks.filter(task => task.id !== id);
+
+    saveTasks();
+}
+
+
+function toggleTask(id){
+
+    tasks =
+        tasks.map(task => {
+
+            if(task.id === id){
+
+                return {
+                    ...task,
+                    done:!task.done
+                };
+
+            }
+
+            return task;
+
+        });
+
+    saveTasks();
+}
+
+
+function renderTasks(){
+
+    const container =
+        document.getElementById("taskContainer");
+
+    const priorities =
+        ["Immediate","This Week","Someday"];
+
+    container.innerHTML="";
+
+    priorities.forEach(priority => {
+
+        const group =
+            document.createElement("div");
+
+        group.className="taskGroup";
+
+        group.innerHTML =
+            `<h3>${priority}</h3>`;
+
+        const filtered =
+            tasks.filter(
+                task => task.priority === priority
+            );
+
+        if(filtered.length === 0){
+
+            group.innerHTML +=
+                `<p class="subtitle">
+                    Nothing here. Nice.
+                </p>`;
+
+        }
+
+        filtered.forEach(task => {
+
+            const row =
+                document.createElement("div");
+
+            row.className="task";
+
+            row.innerHTML=`
+
+                <input
+                    type="checkbox"
+                    ${task.done ? "checked" : ""}
+                    onchange="toggleTask(${task.id})"
+                >
+
+                <span class="taskText ${
+                    task.done ? "completed" : ""
+                }">
+                    ${escapeHTML(task.title)}
+                </span>
+
+                <button
+                    class="delete"
+                    onclick="deleteTask(${task.id})"
+                >
+                    ×
+                </button>
+
+            `;
+
+            group.appendChild(row);
+
+        });
+
+        container.appendChild(group);
+
+    });
+
+    updateStats();
+}
+
+
+/* =========================
+   HABITS
+========================= */
+
+function saveHabits(){
+
+    localStorage.setItem(
+        "coachHabits",
+        JSON.stringify(habits)
+    );
+
+    renderHabits();
+}
+
+
+function addHabit(){
+
+    const input =
+        document.getElementById("newHabit");
+
+    const name =
+        input.value.trim();
+
+    if(!name) return;
+
+    habits.push({
+
+        id:Date.now(),
+
+        name:name,
+
+        streak:0,
+
+        done:false
+
+    });
+
+    input.value="";
+
+    closeHabitModal();
+
+    saveHabits();
+}
+
+
+function toggleHabit(id){
+
+    habits =
+        habits.map(habit => {
+
+            if(habit.id === id){
+
+                return {
+                    ...habit,
+                    done:!habit.done
+                };
+
+            }
+
+            return habit;
+
+        });
+
+    saveHabits();
+}
+
+
+function renderHabits(){
+
+    const container =
+        document.getElementById("habitContainer");
+
+    container.innerHTML="";
+
+    habits.forEach(habit => {
+
+        const row =
+            document.createElement("div");
+
+        row.className="habit";
+
+        row.innerHTML=`
+
+            <div class="habitIcon">🔥</div>
+
+            <div class="habitInfo">
+
+                <h3>
+                    ${escapeHTML(habit.name)}
+                </h3>
+
+                <p>
+                    ${habit.streak} day streak
+                </p>
+
+            </div>
+
+            <button
+                class="${habit.done ? "done" : ""}"
+                onclick="toggleHabit(${habit.id})"
+            >
+
+                ${
+                    habit.done
+                    ? "✓ Done"
+                    : "Complete"
+                }
+
+            </button>
+
+        `;
+
+        container.appendChild(row);
+
+    });
+
+    updateStats();
+}
+
+
+/* =========================
+   STATS
+========================= */
+
+function updateStats(){
+
+    const remaining =
+        tasks.filter(task => !task.done).length;
+
+    const completedHabits =
+        habits.filter(habit => habit.done).length;
+
+    document.getElementById("taskCount")
+        .innerText=remaining;
+
+    document.getElementById("habitCount")
+        .innerText=
+            completedHabits +
+            "/" +
+            habits.length;
+}
+
+
+/* =========================
+   BRAIN DUMP
+========================= */
+
+function processBrainDump(){
+
+    const box =
+        document.getElementById("brainDump");
+
+    const text =
+        box.value.trim();
+
+    if(!text){
+
+        alert(
+            "Dump your thoughts first bro 😭"
+        );
+
+        return;
+    }
+
+    const lines =
+        text
+        .split("\n")
+        .map(line => line.trim())
+        .filter(Boolean);
+
+    lines.forEach(line => {
+
+        tasks.push({
+
+            id:Date.now()+Math.random(),
+
+            title:line,
+
+            priority:"Immediate",
+
+            done:false
+
+        });
+
+    });
+
+    saveTasks();
+
+    box.value="";
+
+    showPage("tasks");
+
+    alert(
+        "Done bro. I turned your brain dump into tasks."
+    );
+}
+
+
+/* =========================
+   COACH CHAT
+========================= */
+
+function sendCoachMessage(){
+
+    const input =
+        document.getElementById("coachInput");
+
+    const text =
+        input.value.trim();
+
+    if(!text) return;
+
+    const conversation =
+        document.getElementById("conversation");
+
+
+    const user =
+        document.createElement("div");
+
+    user.className =
+        "message userMessage";
+
+    user.innerHTML=`
+
+        <strong>You</strong>
+
+        <p>
+            ${escapeHTML(text)}
+        </p>
+
+    `;
+
+    conversation.appendChild(user);
+
+
+    const coach =
+        document.createElement("div");
+
+    coach.className="message";
+
+    coach.innerHTML=`
+
+        <strong>Coach</strong>
+
+        <p>
+            I hear you. Let's simplify this.
+            First, identify the single most important
+            thing that would make today a win.
+            Do that before worrying about everything else.
+        </p>
+
+    `;
+
+    conversation.appendChild(coach);
+
+    input.value="";
+
+    coach.scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+
+/* =========================
+   MODALS
+========================= */
+
+function openTaskModal(){
+
+    document
+        .getElementById("taskModal")
+        .classList.add("show");
+
+    document
+        .getElementById("newTask")
+        .focus();
+}
+
+
+function closeTaskModal(){
+
+    document
+        .getElementById("taskModal")
+        .classList.remove("show");
+}
+
+
+function openHabitModal(){
+
+    document
+        .getElementById("habitModal")
+        .classList.add("show");
+
+    document
+        .getElementById("newHabit")
+        .focus();
+}
+
+
+function closeHabitModal(){
+
+    document
+        .getElementById("habitModal")
+        .classList.remove("show");
+}
+
+
+/* =========================
+   PRIORITIES
+========================= */
+
+function savePriorities(){
+
+    const priorities={
+
+        one:
+        document.getElementById("priority1").value,
+
+        two:
+        document.getElementById("priority2").value,
+
+        three:
+        document.getElementById("priority3").value
+
+    };
+
+    localStorage.setItem(
+        "coachPriorities",
+        JSON.stringify(priorities)
+    );
+}
+
+
+function loadPriorities(){
+
+    const data =
+        JSON.parse(
+            localStorage.getItem("coachPriorities")
+        );
+
+    if(!data) return;
+
+    document.getElementById("priority1").value =
+        data.one || "";
+
+    document.getElementById("priority2").value =
+        data.two || "";
+
+    document.getElementById("priority3").value =
+        data.three || "";
+}
+
+
+/* =========================
+   SECURITY
+========================= */
+
+function escapeHTML(text){
+
+    const div =
+        document.createElement("div");
+
+    div.textContent=text;
+
+    return div.innerHTML;
+}
+
+
+/* =========================
+   START APP
+========================= */
+
+renderTasks();
+
+renderHabits();
+
+loadPriorities();
+
+</script>
+
+</body>
+              </html>
